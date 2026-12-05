@@ -35,6 +35,10 @@
     "dashboard": {
       title: "Tổng Quan Dự Án",
       subtitle: "Thông tin chung và tiến độ dự án"
+    },
+    "guide": {
+      title: "Hướng Dẫn Sử Dụng & Ví Dụ Thực Hành",
+      subtitle: "Cách sử dụng, ưu điểm nổi bật và ví dụ mẫu chi tiết cho từng sơ đồ, biểu đồ"
     }
   };
 
@@ -179,6 +183,9 @@
           break;
         case "dashboard":
           window.FlowToolsA3.renderDashboardView(container);
+          break;
+        case "guide":
+          window.FlowToolsGuide.renderGuideView(container);
           break;
         default:
           window.FlowToolsCreative.renderMindmapView(container);
