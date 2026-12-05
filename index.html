@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow Hub — Sơ Đồ Tư Duy, Xương Cá, 5 Whys & PDCA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- MINIMAL SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">FH</div>
+        <div class="brand-text">
+          <h1>Flow Hub</h1>
+          <span>Không gian tư duy tinh gọn</span>
+        </div>
+      </div>
+
+      <!-- Project Hub Launcher Button -->
+      <div class="project-selector-box">
+        <button class="project-hub-trigger" id="open-project-hub-btn" title="Bấm để mở cửa sổ Quản lý Dự án (Tạo mới / Mở dự án cũ)">
+          <div class="project-hub-trigger-top">
+            <span>📁 DỰ ÁN ĐANG MỞ</span>
+            <span class="project-hub-change-tag">Đổi / Mở ▾</span>
+          </div>
+          <div class="project-hub-active-name" id="active-project-name-display">Đang tải...</div>
+        </button>
+      </div>
+
+      <!-- Clean Navigation: Mindmap is Tab #1 -->
+      <nav class="nav-scroll">
+        <div class="nav-section-title">Sơ đồ & Phân tích</div>
+        <button class="nav-item active" data-nav-tool="mindmap">
+          <span class="nav-icon">🧠</span>
+          <span>Sơ đồ tư duy</span>
+          <span class="nav-badge" id="badge-mindmap">0</span>
+        </button>
+        <button class="nav-item" data-nav-tool="fishbone">
+          <span class="nav-icon">🐟</span>
+          <span>Biểu đồ Xương cá</span>
+          <span class="nav-badge" id="badge-fishbone">0</span>
+        </button>
+        <button class="nav-item" data-nav-tool="five-whys">
+          <span class="nav-icon">🔍</span>
+          <span>5 Whys (5 Tại sao)</span>
+          <span class="nav-badge" id="badge-5whys">0</span>
+        </button>
+
+        <div class="nav-section-title">Kế hoạch & Hành động</div>
+        <button class="nav-item" data-nav-tool="pdca">
+          <span class="nav-icon">🔄</span>
+          <span>Chu trình PDCA</span>
+          <span class="nav-badge" id="badge-pdca">0</span>
+        </button>
+        <button class="nav-item" data-nav-tool="priority-matrix">
+          <span class="nav-icon">⚖️</span>
+          <span>Ma trận Ưu tiên</span>
+          <span class="nav-badge" id="badge-pm">0</span>
+        </button>
+
+        <div class="nav-section-title">Góc nhìn & Tổng hợp</div>
+        <button class="nav-item" data-nav-tool="swot">
+          <span class="nav-icon">🧭</span>
+          <span>Phân tích SWOT</span>
+          <span class="nav-badge" id="badge-swot">0</span>
+        </button>
+        <button class="nav-item" data-nav-tool="six-hats">
+          <span class="nav-icon">🎩</span>
+          <span>6 Chiếc mũ tư duy</span>
+        </button>
+        <button class="nav-item" data-nav-tool="a3-report">
+          <span class="nav-icon">📋</span>
+          <span>Báo cáo A3 Toyota</span>
+        </button>
+        <button class="nav-item" data-nav-tool="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan dự án</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Tự động lưu</span>
+        <span>H-Design</span>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="topbar-tool-title">Sơ Đồ Tư Duy (Mindmap)</h2>
+          <span class="topbar-hint" id="topbar-tool-subtitle">
+            Nhấp trực tiếp vào ô trên sơ đồ để gõ chữ · Nhấn [Tab] tạo nhánh con · [Enter] tạo nhánh ngang
+          </span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="cloud-sync-btn unsynced" id="cloud-sync-btn" title="Unsynced — Chưa đồng bộ Google Sheet (Bấm để kết nối)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+            </svg>
+            <span id="cloud-sync-label">Unsynced</span>
+          </button>
+          <button class="btn btn-sm" id="import-json-btn" title="Mở file JSON">📂 Mở file</button>
+          <input type="file" id="import-json-input" accept=".json" style="display:none;" />
+          <button class="btn btn-sm" id="export-json-btn" title="Lưu file JSON">💾 Lưu file</button>
+          <button class="btn btn-sm" id="print-page-btn" title="In hoặc lưu PDF">🖨️ In / PDF</button>
+          <button class="btn btn-sm" id="theme-toggle-btn" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+        </div>
+      </header>
+
+      <section class="workspace-content canvas-mode" id="workspace-content"></section>
+    </main>
+
+    <!-- FLOATING BOTTOM-RIGHT THINKING ASSISTANT BUTTON & POPOVER PANEL -->
+    <button class="ai-fab-btn" id="ai-drawer-toggle-btn" title="Bấm để mở/đóng bảng gợi ý tư duy">
+      <span>✨</span>
+      <span>Trợ lý Tư duy</span>
+    </button>
+
+    <aside class="ai-drawer closed" id="ai-drawer">
+      <div class="ai-drawer-header">
+        <strong style="font-size:13px;">✨ Bảng Gợi Ý Tư Duy</strong>
+        <button class="btn btn-sm btn-icon" id="ai-drawer-close-btn" title="Đóng">✕</button>
+      </div>
+      <div class="ai-drawer-body" id="ai-drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="app-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="app-modal-title" style="font-size:15px; font-weight:700;">Tạo dự án mới</h3>
+        <button class="btn btn-sm btn-icon" id="app-modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="app-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/templates-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/tools-cause.js"></script>
+  <script src="js/tools-pdca.js"></script>
+  <script src="js/tools-strategic.js"></script>
+  <script src="js/tools-creative.js"></script>
+  <script src="js/tools-a3.js"></script>
+  <script src="js/ai-coach.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
